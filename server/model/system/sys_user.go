@@ -13,9 +13,28 @@ type Login interface {
 	GetUserId() uint
 	GetAuthorityId() uint
 	GetUserInfo() any
+	GetTenantId() uint
+	GetUserType() UserType
 }
 
 var _ Login = new(SysUser)
+
+// UserType 用户类型枚举
+type UserType int8
+
+const (
+	// UserTypePlatform 平台用户
+	UserTypePlatform UserType = 1
+
+	// UserTypeTenant 租户用户（租户管理员）
+	UserTypeTenant UserType = 2
+
+	// UserTypeChannel 渠道用户（推广 / 可以登录后台）
+	UserTypeChannel UserType = 3
+
+	// UserTypeStaff 普通员工用户（租户客服 / 运营）
+	UserTypeStaff UserType = 4
+)
 
 type SysUser struct {
 	global.GVA_MODEL
@@ -31,6 +50,8 @@ type SysUser struct {
 	Email         string         `json:"email"  gorm:"comment:用户邮箱"`                                                                         // 用户邮箱
 	Enable        int            `json:"enable" gorm:"default:1;comment:用户是否被冻结 1正常 2冻结"`                                                    //用户是否被冻结 1正常 2冻结
 	OriginSetting common.JSONMap `json:"originSetting" form:"originSetting" gorm:"type:text;default:null;column:origin_setting;comment:配置;"` //配置
+	TenantId      uint           `json:"tenantId" gorm:"index;default:0;comment:关联ID"`                                                       // 租户id
+	UserType      UserType       `json:"userType" gorm:"default:1;comment:用户类型，1：平台，2：租户，3：渠道 4：普通用户（租户客服之类）"`
 }
 
 func (SysUser) TableName() string {
@@ -59,4 +80,12 @@ func (s *SysUser) GetAuthorityId() uint {
 
 func (s *SysUser) GetUserInfo() any {
 	return *s
+}
+
+func (s *SysUser) GetUserType() UserType {
+	return s.UserType
+}
+
+func (s *SysUser) GetTenantId() uint {
+	return s.TenantId
 }

@@ -2,20 +2,21 @@ package request
 
 import (
 	common "github.com/flipped-aurora/gin-vue-admin/server/model/common/request"
-	"github.com/flipped-aurora/gin-vue-admin/server/model/system"
+	model "github.com/flipped-aurora/gin-vue-admin/server/model/system"
 )
 
 // Register User register structure
 type Register struct {
-	Username     string `json:"userName" example:"用户名"`
-	Password     string `json:"passWord" example:"密码"`
-	NickName     string `json:"nickName" example:"昵称"`
-	HeaderImg    string `json:"headerImg" example:"头像链接"`
-	AuthorityId  uint   `json:"authorityId" swaggertype:"string" example:"int 角色id"`
-	Enable       int    `json:"enable" swaggertype:"string" example:"int 是否启用"`
-	AuthorityIds []uint `json:"authorityIds" swaggertype:"string" example:"[]uint 角色id"`
-	Phone        string `json:"phone" example:"电话号码"`
-	Email        string `json:"email" example:"电子邮箱"`
+	Username     string         `json:"userName" example:"用户名"`
+	Password     string         `json:"passWord" example:"密码"`
+	NickName     string         `json:"nickName" example:"昵称"`
+	HeaderImg    string         `json:"headerImg" example:"头像链接"`
+	AuthorityId  uint           `json:"authorityId" swaggertype:"string" example:"int 角色id"`
+	Enable       int            `json:"enable" swaggertype:"string" example:"int 是否启用"`
+	AuthorityIds []uint         `json:"authorityIds" swaggertype:"string" example:"[]uint 角色id"`
+	Phone        string         `json:"phone" example:"电话号码"`
+	Email        string         `json:"email" example:"电子邮箱"`
+	UserType     model.UserType `json:"userType" example:"int 用户类型"`
 }
 
 // Login User login structure
@@ -50,14 +51,14 @@ type SetUserAuthorities struct {
 }
 
 type ChangeUserInfo struct {
-	ID           uint                  `gorm:"primarykey"`                                                                           // 主键ID
-	NickName     string                `json:"nickName" gorm:"default:系统用户;comment:用户昵称"`                                            // 用户昵称
-	Phone        string                `json:"phone"  gorm:"comment:用户手机号"`                                                          // 用户手机号
-	AuthorityIds []uint                `json:"authorityIds" gorm:"-"`                                                                // 角色ID
-	Email        string                `json:"email"  gorm:"comment:用户邮箱"`                                                           // 用户邮箱
-	HeaderImg    string                `json:"headerImg" gorm:"default:https://qmplusimg.henrongyi.top/gva_header.jpg;comment:用户头像"` // 用户头像
-	Enable       int                   `json:"enable" gorm:"comment:冻结用户"`                                                           //冻结用户
-	Authorities  []system.SysAuthority `json:"-" gorm:"many2many:sys_user_authority;"`
+	ID           uint                 `gorm:"primarykey"`                                                                           // 主键ID
+	NickName     string               `json:"nickName" gorm:"default:系统用户;comment:用户昵称"`                                            // 用户昵称
+	Phone        string               `json:"phone"  gorm:"comment:用户手机号"`                                                          // 用户手机号
+	AuthorityIds []uint               `json:"authorityIds" gorm:"-"`                                                                // 角色ID
+	Email        string               `json:"email"  gorm:"comment:用户邮箱"`                                                           // 用户邮箱
+	HeaderImg    string               `json:"headerImg" gorm:"default:https://qmplusimg.henrongyi.top/gva_header.jpg;comment:用户头像"` // 用户头像
+	Enable       int                  `json:"enable" gorm:"comment:冻结用户"`                                                           //冻结用户
+	Authorities  []model.SysAuthority `json:"-" gorm:"many2many:sys_user_authority;"`
 }
 
 type GetUserList struct {

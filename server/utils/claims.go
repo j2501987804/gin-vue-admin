@@ -136,12 +136,17 @@ func GetUserName(c *gin.Context) string {
 
 func LoginToken(user system.Login) (token string, claims systemReq.CustomClaims, err error) {
 	j := NewJWT()
+	tenantId := user.GetTenantId()
+	if user.GetUserType() == system.UserTypeTenant {
+		tenantId = user.GetUserId()
+	}
 	claims = j.CreateClaims(systemReq.BaseClaims{
 		UUID:        user.GetUUID(),
 		ID:          user.GetUserId(),
 		NickName:    user.GetNickname(),
 		Username:    user.GetUsername(),
 		AuthorityId: user.GetAuthorityId(),
+		TenantId:    tenantId,
 	})
 	token, err = j.CreateToken(claims)
 	return
